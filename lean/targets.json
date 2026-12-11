@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-024852-F6F6-QuaternionGroupOfOrderEightAsADominationGaloisGroup",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite connected simple graph $G=(V,E)$, define its domination polynomial by\n$$D_G(X)=\\sum_{\\substack{S\\subseteq V\\\\ S\\ \\text{dominates}\\ G}} X^{|S|}\\in\\mathbb{Q}[X].$$\n\nDoes there exist such a graph $G$ for which the Galois group over $\\mathbb{Q}$ of the splitting field of $D_G$ is isomorphic to the quaternion group $Q_8$?",
+          "title": "The quaternion group of order eight as a domination Galois group",
+          "value": "This asks whether the domination polynomial of a connected graph can realize a specific nonabelian group of order eight. The authors identify it as one of the smallest unresolved cases of even order."
+        },
+        "zh": {
+          "statement": "设 $G=(V,E)$ 是有限连通简单图，定义其支配多项式为\n$$D_G(X)=\\sum_{\\substack{S\\subseteq V\\\\ S\\ \\text{支配}\\ G}} X^{|S|}\\in\\mathbb{Q}[X].$$\n\n是否存在这样的图 $G$，使得 $D_G$ 的分裂域在 $\\mathbb{Q}$ 上的伽罗瓦群同构于四元数群 $Q_8$？",
+          "title": "支配多项式能否实现八阶四元数群",
+          "value": "本题询问连通图的支配多项式能否实现一个指定的八阶非阿贝尔群。原作者将其列为阶数最小的未解决偶数阶情形之一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "José Luis Cosme-Álvarez",
+          "Adrián Zenteno"
+        ],
+        "locator": "Section 6, Question 5, page 17, the quaternion group case for domination polynomials",
+        "path": "README.md",
+        "prior_credit": "José Luis Cosme-Álvarez and Adrián Zenteno posed this question in their 2026 preprint. Table 1 records the quaternion group case for domination polynomials as open.",
+        "revision": "3953ccee3f706719499cd31d9b95e46fa6529fe3",
+        "sha256": "5c1f176a878d03500a27ebe119e2d3736b466b76b03a983ef0a58d3c51c0354c"
+      },
+      "state": "preparing",
+      "target_digest": "4bfca8cb1c2ff67d90fc7f42235f7cd7f23055970c699912ff6989fae34b44dc"
+    }
+  }
 }
