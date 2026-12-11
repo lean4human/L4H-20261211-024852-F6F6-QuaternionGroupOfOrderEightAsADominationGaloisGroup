@@ -24,6 +24,30 @@
           "value": "本题询问连通图的支配多项式能否实现一个指定的八阶非阿贝尔群。原作者将其列为阶数最小的未解决偶数阶情形之一。"
         }
       },
+      "review": {
+        "boundary_cases": "Connectedness excludes the empty graph. The single vertex yields the indeterminate. Repeated roots and rational linear factors do not change the splitting field under the paper convention.",
+        "correspondence": {
+          "conclusion": "The polynomial of the chosen graph must have a splitting-field Galois group over the rationals isomorphic to the standard quaternion group of order eight.",
+          "correspondence": "The finite graph, connectedness, powerset filter, rational polynomial sum and multiplicative equivalence faithfully encode the definitions and the affirmative existential direction.",
+          "definitions": "The source defines a domination polynomial by counting dominating sets by size and defines the Galois group by the automorphisms of the splitting field fixing the rationals.",
+          "hypotheses": "Section 4 uses a finite simple graph, and Question 5 further requires that the witness be connected. The natural vertex count is unrestricted apart from the witness conditions.",
+          "reviewer": "site-review-GKJ6pyJARogBqMJmr4QL1A4xPlspolq_pM1U-4ryrhk",
+          "scope": "The quaternion group entry in the domination column of Table 1 isolates an independently answerable case of Question 5. The neighboring cyclic and chromatic cases each ask for their own realization.",
+          "source_statement": "Question 5 on page 17 asks whether the quaternion group of order eight occurs as a Galois group of a domination polynomial of a connected graph."
+        },
+        "dependencies": "The frozen file imports Mathlib and defines the predicate and polynomial locally from finite sets, graphs and rational polynomials. Its final clause uses the standard splitting-field Galois group and quaternion group.",
+        "domains": "The graph vertex set is finite, the counted objects are vertex subsets, the polynomial coefficients are rational, and the conclusion concerns a finite group of field automorphisms.",
+        "evidence": {
+          "audit_sha256": "f3516686f447d371620ed57442582ef4dac677c5b8b45884b05717d0a1184950",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b3e0b1de2f5bcad6d702a08c7f4a53ec45daf00a72b4d235240bab92be0ff2bc"
+        },
+        "nonvacuity": "The whole vertex set is always dominating and gives the leading term with coefficient one. A successful witness must have a nontrivial group with the specified multiplication.",
+        "preparer": "site-publication-3953ccee3f706719499cd31d9b95e46fa6529fe3",
+        "reviewer": "site-review-GKJ6pyJARogBqMJmr4QL1A4xPlspolq_pM1U-4ryrhk",
+        "source_sha256": "5c1f176a878d03500a27ebe119e2d3736b466b76b03a983ef0a58d3c51c0354c",
+        "target_digest": "4bfca8cb1c2ff67d90fc7f42235f7cd7f23055970c699912ff6989fae34b44dc"
+      },
       "source": {
         "authors": [
           "José Luis Cosme-Álvarez",
@@ -35,7 +59,7 @@
         "revision": "3953ccee3f706719499cd31d9b95e46fa6529fe3",
         "sha256": "5c1f176a878d03500a27ebe119e2d3736b466b76b03a983ef0a58d3c51c0354c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4bfca8cb1c2ff67d90fc7f42235f7cd7f23055970c699912ff6989fae34b44dc"
     }
   }

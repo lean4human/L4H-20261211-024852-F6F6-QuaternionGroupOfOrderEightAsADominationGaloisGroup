@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite connected simple graph $G=(V,E)$, define its domination polynomial by",
+      "id": "finite-connected-graph",
+      "lean_fragment": "∃ (n : ℕ) (G : SimpleGraph (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $S\\subseteq V$ dominates $G$ if every vertex in $V\\setminus S$ has a neighbor in $S$.",
+      "id": "dominating-subsets",
+      "lean_fragment": "let dominatingSets := (Finset.univ : Finset (Fin n)).powerset.filter\n        (fun S => ∀ v : Fin n, v ∈ S ∨ ∃ w ∈ S, G.Adj v w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$D_G(X)=\\sum_{\\substack{S\\subseteq V\\\\ S\\ \\text{dominates}\\ G}} X^{|S|}\\in\\mathbb{Q}[X].$$",
+      "id": "domination-polynomial",
+      "lean_fragment": "let D : Polynomial ℚ :=\n        dominatingSets.sum (fun S => Polynomial.X ^ S.card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist such a graph $G$ for which the Galois group over $\\mathbb{Q}$ of the splitting field of $D_G$ is isomorphic to the quaternion group $Q_8$?",
+      "id": "whole-polynomial-galois-group",
+      "lean_fragment": "G.Connected ∧ Nonempty (D.Gal ≃* QuaternionGroup 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The group $Q_8=\\{\\pm 1,\\pm i,\\pm j,\\pm k\\}$ has the usual quaternion multiplication.",
+      "id": "quaternion-group-of-order-eight",
+      "lean_fragment": "QuaternionGroup 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3953ccee3f706719499cd31d9b95e46fa6529fe3",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks for a finite connected simple graph whose full domination polynomial over the rationals has a splitting field with quaternion Galois group of order eight.",
+      "credit": "José Luis Cosme-Álvarez and Adrián Zenteno posed this case in Question Five of their 2026 preprint. Table One records the case as open in that version.",
+      "motivation": "The authors identify the quaternion group of order eight as one of the smallest unresolved even order cases for Galois groups of domination polynomials.",
+      "statement": "For a finite connected simple graph $G=(V,E)$, define its domination polynomial by\n$$D_G(X)=\\sum_{\\substack{S\\subseteq V\\\\ S\\ \\text{dominates}\\ G}} X^{|S|}\\in\\mathbb{Q}[X].$$\n\nDoes there exist such a graph $G$ for which the Galois group over $\\mathbb{Q}$ of the splitting field of $D_G$ is isomorphic to the quaternion group $Q_8$?",
+      "title": "The quaternion group of order eight as a domination Galois group"
+    },
+    "zh": {
+      "contribution": "形式化命题询问是否存在有限连通简单图，使整个支配多项式在有理数域上的分裂域的伽罗瓦群同构于八阶四元数群。",
+      "credit": "José Luis Cosme-Álvarez 与 Adrián Zenteno 在二〇二六年预印本的问题五中提出此问，并在表一中注明该版仍未解决此情形。",
+      "motivation": "原作者指出，八阶四元数群是支配多项式的伽罗瓦群实现问题中阶数最小的未解决偶数阶情形之一。",
+      "statement": "设 $G=(V,E)$ 是有限连通简单图，定义其支配多项式为\n$$D_G(X)=\\sum_{\\substack{S\\subseteq V\\\\ S\\ \\text{支配}\\ G}} X^{|S|}\\in\\mathbb{Q}[X].$$\n\n是否存在这样的图 $G$，使得 $D_G$ 的分裂域在 $\\mathbb{Q}$ 上的伽罗瓦群同构于四元数群 $Q_8$？",
+      "title": "支配多项式能否实现八阶四元数群"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-024852-F6F6-QuaternionGroupOfOrderEightAsADominationGaloisGroup",
+  "review_scope": {
+    "boundary_cases": "Connectedness excludes the empty graph. The single vertex yields the indeterminate. Repeated roots and rational linear factors do not change the splitting field under the paper convention.",
+    "correspondence": {
+      "conclusion": "The polynomial of the chosen graph must have a splitting-field Galois group over the rationals isomorphic to the standard quaternion group of order eight.",
+      "correspondence": "The finite graph, connectedness, powerset filter, rational polynomial sum and multiplicative equivalence faithfully encode the definitions and the affirmative existential direction.",
+      "definitions": "The source defines a domination polynomial by counting dominating sets by size and defines the Galois group by the automorphisms of the splitting field fixing the rationals.",
+      "hypotheses": "Section 4 uses a finite simple graph, and Question 5 further requires that the witness be connected. The natural vertex count is unrestricted apart from the witness conditions.",
+      "reviewer": "site-review-GKJ6pyJARogBqMJmr4QL1A4xPlspolq_pM1U-4ryrhk",
+      "scope": "The quaternion group entry in the domination column of Table 1 isolates an independently answerable case of Question 5. The neighboring cyclic and chromatic cases each ask for their own realization.",
+      "source_statement": "Question 5 on page 17 asks whether the quaternion group of order eight occurs as a Galois group of a domination polynomial of a connected graph."
+    },
+    "dependencies": "The frozen file imports Mathlib and defines the predicate and polynomial locally from finite sets, graphs and rational polynomials. Its final clause uses the standard splitting-field Galois group and quaternion group.",
+    "domains": "The graph vertex set is finite, the counted objects are vertex subsets, the polynomial coefficients are rational, and the conclusion concerns a finite group of field automorphisms.",
+    "nonvacuity": "The whole vertex set is always dominating and gives the leading term with coefficient one. A successful witness must have a nontrivial group with the specified multiplication.",
+    "preparer": "site-publication-3953ccee3f706719499cd31d9b95e46fa6529fe3",
+    "reviewer": "site-review-GKJ6pyJARogBqMJmr4QL1A4xPlspolq_pM1U-4ryrhk",
+    "source_sha256": "5c1f176a878d03500a27ebe119e2d3736b466b76b03a983ef0a58d3c51c0354c",
+    "target_digest": "4bfca8cb1c2ff67d90fc7f42235f7cd7f23055970c699912ff6989fae34b44dc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "José Luis Cosme-Álvarez",
+      "Adrián Zenteno"
+    ],
+    "locator": "Section 6, Question 5, page 17, the quaternion group case for domination polynomials",
+    "path": "README.md",
+    "prior_credit": "José Luis Cosme-Álvarez and Adrián Zenteno posed this question in their 2026 preprint. Table 1 records the quaternion group case for domination polynomials as open.",
+    "revision": "3953ccee3f706719499cd31d9b95e46fa6529fe3",
+    "sha256": "5c1f176a878d03500a27ebe119e2d3736b466b76b03a983ef0a58d3c51c0354c"
+  },
+  "source_digest": "5c1f176a878d03500a27ebe119e2d3736b466b76b03a983ef0a58d3c51c0354c",
+  "sources": {
+    "README.md": {
+      "sha256": "5c1f176a878d03500a27ebe119e2d3736b466b76b03a983ef0a58d3c51c0354c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n      let dominatingSets := (Finset.univ : Finset (Fin n)).powerset.filter\n        (fun S => ∀ v : Fin n, v ∈ S ∨ ∃ w ∈ S, G.Adj v w)\n      let D : Polynomial ℚ :=\n        dominatingSets.sum (fun S => Polynomial.X ^ S.card)\n      G.Connected ∧ Nonempty (D.Gal ≃* QuaternionGroup 2)\n",
+    "state": "preparing",
+    "target_digest": "4bfca8cb1c2ff67d90fc7f42235f7cd7f23055970c699912ff6989fae34b44dc"
+  },
+  "target_id": "proposition"
+}

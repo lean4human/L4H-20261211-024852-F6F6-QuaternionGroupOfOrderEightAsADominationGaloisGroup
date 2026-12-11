@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Connectedness requires a vertex. A graph with one vertex is admissible as a graph but its domination polynomial is the indeterminate and has trivial Galois group.",
+      "clause": "finite-connected-graph",
+      "conclusion": "The same graph that satisfies connectedness supplies the domination polynomial whose Galois group must meet the specified isomorphism condition.",
+      "definitions": "Every finite vertex type of cardinality n can be relabeled by Fin n, and SimpleGraph gives an undirected adjacency relation without loops.",
+      "dependencies": "The graph quantifiers use Mathlib finite types and simple graphs. Relabeling transports adjacency and dominating sets and preserves their sizes.",
+      "hypotheses": "The witness graph must be connected. The connectedness conjunct in the final line of the Lean body supplies this condition for the graph bound here.",
+      "nonvacuity": "There are finite connected simple graphs, including the graph with one vertex. A positive answer still requires a graph with the specified nontrivial group.",
+      "quantifiers": "There is one existentially quantified natural vertex count and one existentially quantified graph at that count. Together they cover all finite simple graphs up to vertex relabeling.",
+      "scope_and_credit": "Question 5 on page 17 of the 2026 Cosme-Álvarez and Zenteno preprint explicitly asks for connected graphs in its domination-polynomial question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set always passes the filter. For a nonempty graph the empty subset fails because an outside vertex has no possible neighbor in that subset.",
+      "clause": "dominating-subsets",
+      "conclusion": "The resulting finset contains exactly the dominating subsets, each with its original cardinality and with a single entry in the enumeration.",
+      "definitions": "A vertex is covered if it lies in the subset or is adjacent to a vertex in the subset. This is equivalent to the paper definition in terms of vertices outside the subset.",
+      "dependencies": "The construction uses finite powersets, finite-set membership, and the adjacency relation of a Mathlib simple graph. The classical instance supplies decidability for filtering.",
+      "hypotheses": "Each selected subset belongs to the powerset of the full vertex set, and the adjacency predicates refer to the one graph chosen by the existential quantifier.",
+      "nonvacuity": "The whole vertex set is always included, so the summation has a term. The filter can also include proper subsets, as seen in the connected graph with two adjacent vertices.",
+      "quantifiers": "The powerset enumerates every vertex subset. The filter tests every vertex and requires the existence of an adjacent member of the chosen subset whenever the vertex is outside it.",
+      "scope_and_credit": "Section 4 on page 9 of the Cosme-Álvarez and Zenteno preprint defines dominating sets immediately before defining the polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Cardinalities below the smallest dominating-set size contribute no terms. The full vertex set gives the unique term of highest degree, so the polynomial is monic.",
+      "clause": "domination-polynomial",
+      "conclusion": "This defines the whole domination polynomial over the rationals, including the powers of the indeterminate with positive coefficient.",
+      "definitions": "Polynomial X raised to the subset cardinality is the corresponding monomial with coefficient one. Taking the finite sum over the rational field gives the paper coefficient counts.",
+      "dependencies": "The formula uses Mathlib rational polynomials, powers of the indeterminate, and finset sums. Grouping the sum by cardinality recovers the paper formula.",
+      "hypotheses": "The summation ranges over the full set of dominating subsets of the same witness graph. The explicit coefficient type is Polynomial over the rational numbers.",
+      "nonvacuity": "The coefficient of the term of degree equal to the number of vertices is one, so the polynomial is nonzero and gives a well-defined splitting-field question.",
+      "quantifiers": "The finite sum has one term for every dominating subset. For each exponent the coefficient is the number of these subsets of that cardinality.",
+      "scope_and_credit": "Section 4 on page 9 of the 2026 preprint gives the count by cardinality and explains that dropping a power of the indeterminate preserves the splitting field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated roots may occur in the polynomial. Their multiplicity does not change the splitting field, and rational linear factors do not enlarge it.",
+      "clause": "whole-polynomial-galois-group",
+      "conclusion": "The positive proposition asks for an actual witness with an isomorphism to the quaternion group of order eight. A disproof must rule out every such connected graph.",
+      "definitions": "The Galois group of a rational polynomial is the group of automorphisms of its splitting field fixing the rational numbers. A multiplicative equivalence is a group isomorphism.",
+      "dependencies": "Mathlib supplies the polynomial splitting field, its algebra automorphism group, and multiplicative equivalences. Section 2 of the paper gives the matching Galois-group convention.",
+      "hypotheses": "Connectedness is imposed on the witness, and the Galois group is taken over the rational coefficient field of the whole domination polynomial.",
+      "nonvacuity": "A rationally split polynomial has trivial Galois group and cannot witness the required isomorphism to a nontrivial group of order eight.",
+      "quantifiers": "One chosen graph must satisfy both conjuncts. The group-isomorphism type must be inhabited for the single polynomial obtained from that graph.",
+      "scope_and_credit": "The second sentence of Cosme-Álvarez and Zenteno’s Question 5 asks about domination polynomials. Table 1 assigns the quaternion group its own row and leaves this cell open.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The group has exactly one involution. The order condition alone would also allow other groups of order eight, so the target fixes a group isomorphism.",
+      "clause": "quaternion-group-of-order-eight",
+      "conclusion": "The multiplication-preserving bijection requested by the target identifies the entire splitting-field group with this specified group structure.",
+      "definitions": "QuaternionGroup with parameter two is the ordinary quaternion group of order eight, with the usual quaternion multiplication on the eight signed units.",
+      "dependencies": "The group instance on Mathlib QuaternionGroup with parameter two and the group instance on the polynomial Galois group give the two sides of the multiplicative equivalence.",
+      "hypotheses": "The group parameter is the numeral two and uses the standard quaternion group operations. There are no further hypotheses on the witness graph in this group definition.",
+      "nonvacuity": "This is a specified nonabelian group of order eight, and the target requires an isomorphism of groups with it for the chosen graph.",
+      "quantifiers": "The target group is fixed once for all possible graphs. The parameter two in the Lean group type selects one specific quaternion group.",
+      "scope_and_credit": "The signed-unit notation in the frozen manuscript is the standard group named in Question 5 and in the quaternion group row of Table 1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b3e0b1de2f5bcad6d702a08c7f4a53ec45daf00a72b4d235240bab92be0ff2bc",
+  "repository": "lean4human/L4H-20261211-024852-F6F6-QuaternionGroupOfOrderEightAsADominationGaloisGroup",
+  "reviewer_operation": "site-review-GKJ6pyJARogBqMJmr4QL1A4xPlspolq_pM1U-4ryrhk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean statement cover the finite simple graph with unconstrained vertex count, its connectedness, the condition on each vertex outside a dominating set, the cardinality-weighted sum over all dominating sets, the rational splitting-field interpretation, and the existence of an isomorphism to the quaternion group of order eight. These are the obligations for the domination-polynomial quaternion case of Question 5 when read with Sections 2 and 4. Table 1 identifies this case separately from the other three cases of Question 5.",
+  "source_digest": "5c1f176a878d03500a27ebe119e2d3736b466b76b03a983ef0a58d3c51c0354c",
+  "target_id": "proposition"
+}
